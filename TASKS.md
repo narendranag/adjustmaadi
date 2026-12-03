@@ -2,9 +2,6 @@
 
 ## Now
 
-
-- [ ] **Run `ci-sync .`** (fleet-ci 1; fleet rule, owner 2026-11-30; first task): brings this repo's CI to `~/claude-computer/docs/CI.md`: content starts no run, one job with `@critical` E2E, the deploy gate (`just deploy` ships only `main` CI vouches for, and runs the full E2E suite on the Mac), the pre-push hook and Dependabot's grouped config. Then `just setup` (turns the hooks on), merge any `*.fleet-ci-new` by hand, add the justfile lines it lists, and tag the critical-path tests `@critical`. Commit `ci: fleet-ci 1 (ci-sync)` and push. Check that a content-only push starts no run. Last, `gh api -X PUT repos/narendranag/adjustmaadi/automated-security-fixes`. The testing standard (`testing` skill) applies to the tests from here on.
-  - **Blocked, owner's call (2026-12-01, Studio fan-out):** `ci-sync .` refuses (no kind detected: no `package.json`, no framework); `--kind site` would write the Astro + pnpm + Playwright workflow, which fails on this dependency-free repo at `pnpm install --frozen-lockfile`. Options: (a) leave this repo on its own `deploy.yml` (parse check, then deploy) and mark it exempt from fleet-ci; (b) add a minimal `package.json` (Biome, Playwright `@critical` smoke on `wrangler dev`) and then run `ci-sync . --kind site`. Default: (a). Dependabot security updates turned on 2026-12-01 (0 open alerts; nothing to scan, no manifests).
 ## Next
 
 
@@ -14,6 +11,8 @@
 - [ ] A sitemap (`public/sitemap.xml`), then `searchconsole sitemaps submit` (ask) and `searchconsole audit adjustmaadi.com` #seo
 
 ## Done
+
+- [x] fleet-ci: option (a) chosen (owner, 2026-12-03): this repo keeps its own `deploy.yml` and opts out with `FLEET_CI=none` in `.github/ci/config`; `ci-sync .` not run. Dependabot security updates on since 2026-12-01 #ci
 
 - [x] DESIGN.md drift fixes 1–9 (5c9c092) merged to main and deployed 2026-11-28 on the owner's OK; live checks passed (200s, 404 page loads webfonts, --wood in styles.css, no Bungee Shade); branch and worktree removed; reported to the fleet session #design
 

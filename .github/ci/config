@@ -1,0 +1,3 @@
+# Opted out of fleet-ci (owner, 2026-12-03): a static site with no package.json and no build step.
+# Its own .github/workflows/deploy.yml runs the parse check and the deploy; ci-sync cannot classify it.
+FLEET_CI=none
